@@ -407,5 +407,27 @@
       <span>Building towards better-connected care.</span>
     </div>
   </footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCimv7PFJVrnADJMP3PN0fC6t0YlBTJkaw",
+    authDomain: "clinoveyacare-5a9f5.firebaseapp.com",
+    projectId: "clinoveyacare-5a9f5",
+    storageBucket: "clinoveyacare-5a9f5.firebasestorage.app",
+    messagingSenderId: "897978469043",
+    appId: "1:897978469043:web:620d4564fe223078033ec6",
+    measurementId: "G-YRM92LD99N"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("ClinoveyaCare Firebase Connected!");
+</script>
 </body>
 </html>
