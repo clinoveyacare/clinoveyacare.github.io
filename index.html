@@ -1,13 +1,17 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b302d">
+
   <meta name="description" content="ClinoveyaCare is building a connected healthcare experience for patients, doctors and nurses.">
- <meta name="google-site-verification" content="_BZrydtxgZZgJhlkCCTM0rOTDrVYZJAZNdVcN7lZuKc" />
-<title>ClinoveyaCare | Your Health, Our Priority</title>
+  <meta name="google-site-verification" content="_BZrydtxgZZgJhlkCCTM0rOTDrVYZJAZNdVcN7lZuKc">
+
+  <title>ClinoveyaCare | Your Health, Our Priority</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -70,16 +74,30 @@
       color: #8fe0bb;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
     .nav-link {
       color: #e0f5ed;
       font-size: 14px;
+    }
+
+    .nav-login {
+      background: #a9efca;
+      color: var(--dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
     }
 
     .hero {
       background: linear-gradient(135deg, #0b302d, #176b5b);
       color: white;
       padding: 100px 0 110px;
-      overflow: hidden;
     }
 
     .hero-content {
@@ -111,6 +129,12 @@
       margin-bottom: 30px;
     }
 
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     .button {
       display: inline-block;
       background: #a9efca;
@@ -118,6 +142,18 @@
       padding: 13px 22px;
       border-radius: 9px;
       font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid #a9efca;
+      color: white;
     }
 
     section {
@@ -215,6 +251,28 @@
       margin-top: 12px;
     }
 
+    .support-email {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--green);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .support-button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 24px;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+    }
+
+    .support-button:hover {
+      background: var(--dark);
+    }
+
     footer {
       background: var(--dark);
       color: #d6e9e3;
@@ -241,74 +299,71 @@
       .brand {
         font-size: 19px;
       }
+
+      nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
     }
-    
-  .support-link {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 14px 24px;
-  border-radius: 10px;
-  background: #176b5b;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.support-link:hover {
-  background: #0b302d;
-}
-
-.support-email {
-  color: #176b5b;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
   </style>
 </head>
 
-<section id="support" style="padding: 60px 20px; text-align: center; background: #e9f5ed;">
-  <h2 style="color: #0b302d; font-size: 32px;">Contact Support</h2>
-  <p style="color: #47655c; margin: 15px 0;">
-    Have a question about ClinoveyaCare? Contact our support team.
-  </p>
-  <p style="margin: 15px 0;">
-    <a href="mailto:clinoveyacare@gmail.com"
-       style="color: #176b5b; font-weight: bold;">
-      clinoveyacare@gmail.com
-    </a>
-  </p>
-  <a href="mailto:clinoveyacare@gmail.com?subject=ClinoveyaCare%20Support"
-     style="display: inline-block; padding: 13px 24px; background: #176b5b; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">
-    Email Support
-  </a>
-</section>
-
 <body>
+
   <header>
     <nav class="container">
       <a class="brand" href="#home">Clinovey<span>Care</span></a>
-      <a class="nav-link" href="#features">Our Vision</a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#features">Our Vision</a>
+        <a class="nav-link" href="#support">Contact</a>
+        <a class="nav-login" href="login.html">Patient Login</a>
+      </div>
     </nav>
   </header>
 
   <main>
+
     <section class="hero" id="home">
       <div class="container hero-content">
-        <span class="eyebrow">OUR HEALTHCARE JOURNEY STARTS HERE</span>
-        <h1>Better care.<br>Connected lives.</h1>
+
+        <span class="eyebrow">
+          OUR HEALTHCARE JOURNEY STARTS HERE
+        </span>
+
+        <h1>
+          Better care.<br>
+          Connected lives.
+        </h1>
+
         <p>
           We are building a healthcare experience designed to bring
           patients, doctors and nurses closer through connected
           health information, reminders and care coordination.
         </p>
-        <a class="button" href="#features">Discover Our Vision →</a>
+
+        <div class="hero-buttons">
+          <a class="button" href="register.html">
+            Create Patient Account →
+          </a>
+
+          <a class="button button-outline" href="login.html">
+            Patient Login
+          </a>
+        </div>
+
       </div>
     </section>
 
     <section id="features">
       <div class="container">
+
         <div class="section-heading">
           <h2>Healthcare, thoughtfully connected.</h2>
+
           <p>
             Our planned features focus on making everyday healthcare
             more organised, accessible and easier to navigate.
@@ -316,6 +371,7 @@
         </div>
 
         <div class="grid">
+
           <article class="card">
             <div class="icon">♡</div>
             <h3>Patient Health Records</h3>
@@ -369,36 +425,61 @@
               awareness features, including air-quality updates.
             </p>
           </article>
+
         </div>
       </div>
     </section>
 
     <section class="mission">
       <div class="container mission-content">
+
         <h2>Care that moves forward with you.</h2>
+
         <p>
           ClinoveyaCare is an early-stage healthcare technology
           project with a vision of supporting more connected,
           informed and coordinated care.
         </p>
+
         <div class="notice">
-          <strong>
+          <strong>Our commitment to privacy:</strong>
+          We aim to build healthcare tools with patient privacy
+          and responsible handling of personal information at
+          the centre of the experience.
+        </div>
+
       </div>
     </section>
 
-    <section class="contact">
+    <section class="contact" id="support">
       <div class="container">
+
         <div class="section-heading" style="margin: 0 auto 20px;">
           <h2>Our journey is just beginning.</h2>
+
           <p>
             We are working towards a more connected healthcare
             experience. More information will be shared as
             the project develops.
           </p>
         </div>
-        <a class="button" href="#home">Back to top ↑</a>
+
+        <p>Have a question about ClinoveyaCare?</p>
+
+        <a class="support-email" href="mailto:clinoveyacare@gmail.com">
+          clinoveyacare@gmail.com
+        </a>
+
+        <br>
+
+        <a class="support-button"
+           href="mailto:clinoveyacare@gmail.com?subject=ClinoveyaCare%20Support">
+          Email Support
+        </a>
+
       </div>
     </section>
+
   </main>
 
   <footer>
@@ -408,26 +489,5 @@
     </div>
   </footer>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCimv7PFJVrnADJMP3PN0fC6t0YlBTJkaw",
-    authDomain: "clinoveyacare-5a9f5.firebaseapp.com",
-    projectId: "clinoveyacare-5a9f5",
-    storageBucket: "clinoveyacare-5a9f5.firebasestorage.app",
-    messagingSenderId: "897978469043",
-    appId: "1:897978469043:web:620d4564fe223078033ec6",
-    measurementId: "G-YRM92LD99N"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  console.log("ClinoveyaCare Firebase Connected!");
-</script>
 </body>
 </html>
