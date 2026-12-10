@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login | ClinoveyaCare</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #e9f5ed;
+      color: #183b36;
+    }
+
+    .container {
+      max-width: 430px;
+      margin: 70px auto;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    h1 { text-align: center; color: #0b302d; }
+    p { text-align: center; color: #647b75; }
+
+    label {
+      display: block;
+      margin: 18px 0 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd8d0;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #176b5b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; }
+
+    .forgot, .register {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    a { color: #176b5b; }
+
+    #message {
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>ClinoveyaCare</h1>
+    <p>Patient Login Portal</p>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input id="email" type="email"
+        autocomplete="username" required>
+
+      <label>Password</label>
+      <input id="password" type="password"
+        autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">
+        Login to Your Account
+      </button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <div class="forgot">
+      <a href="forgot-password.html">Forgot Password?</a>
+    </div>
+
+    <div class="register">
+      New Patient? <a href="register.html">Create Account</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCimv7PFJVrnADJMP3PN0fC6t0YlBTJkaw",
+      authDomain: "clinoveyacare-5a9f5.firebaseapp.com",
+      projectId: "clinoveyacare-5a9f5",
+      storageBucket: "clinoveyacare-5a9f5.firebasestorage.app",
+      messagingSenderId: "897978469043",
+      appId: "1:897978469043:web:620d4564fe223078033ec6",
+      measurementId: "G-YRM92LD99N"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      message.textContent = "Signing in...";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "dashboard.html";
+      } catch (error) {
+        console.error(error);
+        message.textContent =
+          error.code === "auth/invalid-credential"
+            ? "Incorrect email or password."
+            : "Login failed: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
